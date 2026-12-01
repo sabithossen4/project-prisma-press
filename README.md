@@ -1,41 +1,91 @@
-# Prisma Press
+﻿# Prisma Press
 
-Express, TypeScript ও Prisma দিয়ে তৈরি PostgreSQL backend API।
+A REST API built with Express, TypeScript, Prisma ORM, and PostgreSQL. The project currently includes user registration and login endpoints, password hashing, and a one-to-one user profile model.
 
-## Module Summary
+## Features
 
-1. **Project Planning to Completion** — Backend foundation তৈরি; পুরো application এখনো সম্পূর্ণ নয়।
-2. **Brainstorm, Requirement Analysis, ERD Design** — User–Profile relation আছে; আলাদা requirement/ERD document নেই।
-3. **Project Setup + Prisma and DB Connection** — Express, TypeScript ও Prisma PostgreSQL connection configuration।
-4. **Prisma Schema & Model** — User, Profile, Role ও ActiveStatus।
-5. **Multi-file Prisma Schema Technique** — Schema আলাদা ফাইলে সাজানো।
-6. **Prisma Migration & Client Generation** — Initial migration SQL ও client generation configuration আছে; database-এ migration apply হয়েছে কিনা যাচাই করা হয়নি।
-7. **Server & App Setup, Demo API Check & DB Check** — Server, app ও `GET /` demo route আছে; startup DB check commented out।
-8. **User Register Route** — `POST /api/users/register`।
-9. **Route, Controller, Service Breakdown** — আলাদা route, controller ও service files।
-10. **Controller Handles Request & Response** — Request নিয়ে service call ও response পাঠায়।
-11. **Service Handles Business Logic & Database Queries/CRUD** — Duplicate email check, user/profile create ও fetch আছে; full CRUD নেই।
-12. **Try-catch Block Inside Controller** — Registration controller-এ ব্যবহার করা হয়েছে।
-13. **Controller Catches Errors with Try-catch** — Error হলে JSON response দেয়; বর্তমানে HTTP 500।
-14. **Password Hashing** — bcryptjs দিয়ে password hash করা হয়।
+- Express 5 application written in TypeScript
+- PostgreSQL access through Prisma ORM and the `pg` driver adapter
+- Modular route, controller, and service structure
+- User registration with bcrypt password hashing
+- User login endpoint with JWT-based authentication logic
+- One-to-one relationship between users and profiles
+- Role and account status enums
 
-## Packages
+## Tech Stack
 
-- **Backend:** Express, TypeScript, tsx
-- **Database:** Prisma, @prisma/client, @prisma/adapter-pg, pg
-- **Utilities:** bcryptjs, cors, cookie-parser, dotenv, http-status
-- **Types:** @types/node, express, pg, cors, cookie-parser, jsonwebtoken
-- **JWT:** jsonwebtoken installed; authentication flow এখনো করা হয়নি।
+- **Runtime:** Node.js
+- **Language:** TypeScript
+- **Web framework:** Express
+- **Database:** PostgreSQL
+- **ORM:** Prisma ORM 7
+- **Authentication:** bcryptjs and jsonwebtoken
 
-Tailwind বা frontend নেই।
+## Prerequisites
 
-## চালানোর নিয়ম
+- Node.js and npm
+- A running PostgreSQL database
 
-```bash
-npm install
-npm run dev
+## Getting Started
+
+1. Install dependencies:
+
+   ```bash
+   npm install
+   ```
+
+2. Create a `.env` file in the project root. Use `.env.example` as a starting point and provide your PostgreSQL connection string and application settings. The app reads `PORT`, `APP_URL`, `DATABASE_URL`, `BCRYPT_SALT_ROUNDS`, `JWT_ACCESS_SECRET`, `JWT_REFRESH_SECRET`, `JWT_ACCESS_EXPIRES_IN`, and `JWT_REFRESH_EXPIRES_IN`.
+
+3. Generate the Prisma Client and apply the existing migrations:
+
+   ```bash
+   npx prisma generate
+   npx prisma migrate deploy
+   ```
+
+4. Start the development server:
+
+   ```bash
+   npm run dev
+   ```
+
+The server uses the configured `PORT` (5000 in the example environment). The root route is available at `GET /`.
+
+## Available Scripts
+
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the server with `tsx` watch mode |
+| `npm run build` | Compile the TypeScript project |
+| `npm start` | Start the compiled server |
+
+## API Endpoints
+
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| `GET` | `/` | Basic server response |
+| `POST` | `/api/users/register` | Register a user |
+| `POST` | `/api/auth/login` | Log in a user |
+
+## Project Structure
+
+```text
+prisma/
+  migrations/      Database migration history
+  schema/          Prisma schema files
+src/
+  config/          Application configuration
+  lib/             Prisma client setup
+  modules/
+    auth/          Authentication routes, controllers, and services
+    user/          User routes, controllers, and services
+  utils/           Shared response and async-handler utilities
+  app.ts           Express application and route registration
+  server.ts        Server entry point
 ```
 
-## GitHub branch
+## Notes
 
-`module-20`
+- Prisma schema files are split across `prisma/schema/`.
+- The current API provides registration and login; a complete user CRUD API is not implemented.
+- The server's startup database connection check is currently commented out.
